@@ -1,14 +1,18 @@
 import type { ThreadManager } from "./interfaces/thread-manager.js";
 import { parseThreadOptions } from "./parse-thread-options.js";
 import type { ThreadCommand } from "./parse-thread-options.js";
-import { createThreadManager, destinationFactory, loadConfig } from "./setup.js";
+import {
+  createThreadManager,
+  destinationFactory,
+  loadConfig,
+} from "./setup.js";
 
 declare const process: { argv: string[]; exitCode?: number };
 
 const usage: Record<string, string> = {
   create: 'create --title "Title" --description "Description"',
   get: 'get --id "Thread ID"',
-  list: 'list',
+  list: "list",
   edit: 'edit --id "Thread ID" --title "Title" --description "Description"',
   delete: 'delete --id "Thread ID"',
 };
@@ -25,7 +29,10 @@ function showHelp(command?: string): void {
   console.log("\nUse threads <command> --help for command-specific usage.");
 }
 
-async function runCommand(command: Exclude<ThreadCommand, { action: "help" }>, manager: ThreadManager): Promise<void> {
+async function runCommand(
+  command: Exclude<ThreadCommand, { action: "help" }>,
+  manager: ThreadManager,
+): Promise<void> {
   switch (command.action) {
     case "create":
       console.log(await manager.createThread(command.content));

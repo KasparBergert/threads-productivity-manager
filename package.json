@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --minify --outfile=dist/threads.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.1",
     "typescript": "5.9.3"
   }
 }

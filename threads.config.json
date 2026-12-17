@@ -1,0 +1,9 @@
+{
+  "destinations": [
+    {
+      "name": "local",
+      "implementation": "sqlite",
+      "settings": { "path": "threads.sqlite" }
+    }
+  ]
+}
