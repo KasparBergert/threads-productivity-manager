@@ -1,6 +1,6 @@
 # Threads productivity manager
 
-A TypeScript project for managing task threads. The version 1 interface design is in the Obsidian canvas at `Documents/personal/Fun/threads-productivity-manager/canvas.canvas`.
+A TypeScript project for managing task threads. The interface design is in `canvas.canvas`.
 
 Install development dependencies with `npm install` and build with `npm run build`. The build type-checks the code and produces one minified Node.js bundle at `dist/threads.mjs` (Node.js 24 or newer).
 
