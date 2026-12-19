@@ -1,6 +1,8 @@
 import type { ThreadManager } from "./interfaces/thread-manager.js";
 import { parseThreadOptions } from "./parse-thread-options.js";
 import type { ThreadCommand } from "./parse-thread-options.js";
+import { AgentListFormatter } from "./formatters/agent-list-formatter.js";
+import { HumanListFormatter } from "./formatters/human-list-formatter.js";
 import {
   createThreadManager,
   destinationFactory,
@@ -12,7 +14,7 @@ declare const process: { argv: string[]; exitCode?: number };
 const usage: Record<string, string> = {
   create: 'create --title "Title" --description "Description"',
   get: 'get --id "Thread ID"',
-  list: "list",
+  list: "list [--human]",
   edit: 'edit --id "Thread ID" --title "Title" --description "Description"',
   delete: 'delete --id "Thread ID"',
 };
@@ -40,9 +42,12 @@ async function runCommand(
     case "get":
       console.log(JSON.stringify(await manager.getThread(command.id), null, 2));
       break;
-    case "list":
-      console.log(JSON.stringify(await manager.getThreads(), null, 2));
+    case "list": {
+      const formatter = command.human ? new HumanListFormatter() : new AgentListFormatter();
+      const threads = await manager.getThreads();
+      console.log(formatter.format(threads));
       break;
+    }
     case "edit":
       await manager.editThread(command.id, command.content);
       break;

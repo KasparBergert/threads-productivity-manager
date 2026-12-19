@@ -3,7 +3,7 @@ import type { ThreadContent } from "./interfaces/thread.js";
 export type ThreadCommand =
   | { action: "create"; content: ThreadContent }
   | { action: "get"; id: string }
-  | { action: "list" }
+  | { action: "list"; human: boolean }
   | { action: "edit"; id: string; content: ThreadContent }
   | { action: "delete"; id: string }
   | { action: "help"; command?: string };
@@ -64,11 +64,18 @@ export function parseThreadOptions(args: string[]): ThreadCommand {
     return { action: "help", command };
   }
 
+  if (command === "list") {
+    if (optionArgs.length === 0) return { action: "list", human: false };
+    if (optionArgs.length === 1 && optionArgs[0] === "--human") {
+      return { action: "list", human: true };
+    }
+    throw new Error(`Unknown list options: ${optionArgs.join(" ")}`);
+  }
+
   const options = readOptions(optionArgs, allowedOptions);
   switch (command) {
     case "create": return { action: "create", content: readThreadContent(options) };
     case "get": return { action: "get", id: requireOption(options, "--id") };
-    case "list": return { action: "list" };
     case "edit": return { action: "edit", id: requireOption(options, "--id"), content: readThreadContent(options) };
     case "delete": return { action: "delete", id: requireOption(options, "--id") };
     default: throw new Error(`Unknown command: ${command}`);
