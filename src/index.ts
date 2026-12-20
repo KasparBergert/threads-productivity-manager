@@ -6,8 +6,8 @@ import { HumanListFormatter } from "./formatters/human-list-formatter.js";
 import {
   createThreadManager,
   destinationFactory,
-  loadConfig,
 } from "./setup.js";
+import { loadConfig } from "./load-config.js";
 
 declare const process: { argv: string[]; exitCode?: number };
 
